@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Study Alarm</title>
+
+<style>
+body{
+text-align:center;
+font-family:Arial;
+background:#f0f0f0;
+}
+
+.box{
+background:white;
+width:300px;
+margin:50px auto;
+padding:20px;
+border-radius:10px;
+}
+
+button{
+padding:10px;
+margin:10px;
+}
+
+#alarmArea{
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🧸Study🧸 　　　🐻Alarm🐻</h1>
+
+<input type="time" id="alarmTime">
+
+<button onclick="setAlarm()">
+アラーム設定
+</button>
+
+<h2 id="countdown"></h2>
+
+<div id="alarmArea">
+
+<h2 id="question"></p>
+
+<input
+type="number"
+id="answer"
+placeholder="答え">
+
+<button onclick="checkAnswer()">
+送信
+</button>
+
+<p id="message"></p>
+
+</div>
+
+</div>
+
+<script>
+
+let alarmTime = null;
+let answer = 0;
+let started = false;
+
+function setAlarm(){
+
+alarmTime =
+document.getElementById(
+"alarmTime").value;
+
+alert("アラームを設定しました");
+}
+
+setInterval(() => {
+
+if(!alarmTime || started) return;
+
+const now = new Date();
+
+const current =
+String(now.getHours())
+.padStart(2,"0")
++ ":" +
+String(now.getMinutes())
+.padStart(2,"0");
+
+document.getElementById(
+"countdown").innerHTML =
+"現在時刻:" + current;
+
+if(current === alarmTime){
+
+started = true;
+startAlarm();
+}
+},1000);
+
+function startAlarm(){
+
+document.getElementById(
+"alarmArea").style.display =
+"block";
+
+const a =
+Math.floor(Math.random()*10)+1;
+
+const b =
+Math.floor(Math.random()*10)+1;
+
+answer = a + b;
+
+document.getElenmentById(
+"question").innerHTML =
+`${a} + ${b} = ?`;
+}
+
+function checkAnswer(){
+
+const userAnswer =
+Number(
+document.getElementById(
+"answer").value);
+
+if(userAnswer === answer){
+
+document.getElementById(
+"message").innerHTML =
+"🎊正解!";
+
+document.getElementById(
+"alarmArea").style.display =
+"none";
+
+}else{
+
+document.getElementById(
+"message").innerHTML =
+"✖不正解";
+}
+}
+
+</script>
+
+</body>
+</html>
